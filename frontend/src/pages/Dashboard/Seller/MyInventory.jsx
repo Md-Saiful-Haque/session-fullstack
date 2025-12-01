@@ -1,6 +1,20 @@
+import { useQuery } from '@tanstack/react-query'
 import PlantDataRow from '../../../components/Dashboard/TableRows/PlantDataRow'
+import useAuth from '../../../hooks/useAuth'
+import axios from 'axios'
 
 const MyInventory = () => {
+
+  const { user } = useAuth()
+
+  const { data: plants = [] } = useQuery({
+    queryKey: ['plants', user?.email],
+    queryFn: async () => {
+      const res = await axios(`http://localhost:3000/my-inventory/${user.email}`)
+      return res.data
+    }
+  })
+
   return (
     <>
       <div className='container mx-auto px-4 sm:px-8'>
@@ -56,7 +70,9 @@ const MyInventory = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  <PlantDataRow />
+                  {
+                    plants.map(plant => <PlantDataRow key={plant._id} plant={plant} />)
+                  } 
                 </tbody>
               </table>
             </div>

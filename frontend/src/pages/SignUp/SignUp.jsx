@@ -29,7 +29,7 @@ const SignUp = () => {
       // const imgURL = data.data.display_url
 
       const imgURL = await imageUpload(imageFile)
-      
+
       //2. User Registration
       const result = await createUser(email, password)
 
@@ -151,7 +151,7 @@ const SignUp = () => {
               <input
                 type='email'
                 id='email'
-                
+
                 placeholder='Enter Your Email Here'
                 className='w-full px-3 py-2 border rounded-md border-gray-300 focus:outline-lime-500 bg-gray-200 text-gray-900'
                 data-temp-mail-org='0'

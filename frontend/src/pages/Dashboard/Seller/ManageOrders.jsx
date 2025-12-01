@@ -1,6 +1,19 @@
+import { useQuery } from '@tanstack/react-query'
 import SellerOrderDataRow from '../../../components/Dashboard/TableRows/SellerOrderDataRow'
+import useAuth from '../../../hooks/useAuth'
+import axios from 'axios'
 
 const ManageOrders = () => {
+  const { user } = useAuth()
+
+  const { data: orders = [] } = useQuery({
+    queryKey: ['orders', user?.email],
+    queryFn: async () => {
+      const res = await axios(`http://localhost:3000/manage-orders/${user.email}`)
+      return res.data
+    }
+  })
+
   return (
     <>
       <div className='container mx-auto px-4 sm:px-8'>
@@ -34,12 +47,12 @@ const ManageOrders = () => {
                     >
                       Quantity
                     </th>
-                    <th
+                    {/* <th
                       scope='col'
                       className='px-5 py-3 bg-white  border-b border-gray-200 text-gray-800  text-left text-sm uppercase font-normal'
                     >
                       Address
-                    </th>
+                    </th> */}
                     <th
                       scope='col'
                       className='px-5 py-3 bg-white  border-b border-gray-200 text-gray-800  text-left text-sm uppercase font-normal'
@@ -56,7 +69,9 @@ const ManageOrders = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  <SellerOrderDataRow />
+                  {
+                    orders.map(order => <SellerOrderDataRow key={order._id} order={order} />)
+                  }
                 </tbody>
               </table>
             </div>
